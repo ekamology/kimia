@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS: Kimiya-yi Sa'adat - Imam Al-Ghazali</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .arabic { font-family: 'Amiri', serif; direction: rtl; line-height: 2.2; }
+        
+        /* Custom Scrollbar */
+        .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+        .sidebar-scroll::-webkit-scrollbar-track { background: #111827; }
+        .sidebar-scroll::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; }
+
+        /* Animation */
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .nav-link.active { background-color: #1f2937; border-left: 4px solid #10b981; color: #fff; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-gray-800">
+
+    <!-- SIDEBAR -->
+    <aside class="w-72 bg-gray-900 text-gray-400 flex flex-col flex-shrink-0 transition-all duration-300 z-50 shadow-2xl">
+        <div class="p-6 border-b border-gray-800 bg-gray-900">
+            <h1 class="text-2xl font-bold text-white tracking-wide"><i class="fas fa-flask text-emerald-500 mr-2"></i>Kimiya' Sa'adah</h1>
+            <p class="text-xs text-gray-500 mt-1 uppercase tracking-widest font-semibold">Course & Quiz</p>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto sidebar-scroll py-4 space-y-1">
+            <button onclick="loadSection('dashboard')" id="btn-dashboard" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center active">
+                <i class="fas fa-home w-5 mr-3"></i> Dashboard
+            </button>
+            
+            <div class="px-6 pt-5 pb-2 text-xs font-bold text-gray-600 uppercase tracking-wider">Materi Kitab</div>
+            
+            <button onclick="loadSection('mukadimah')" id="btn-mukadimah" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center">
+                <i class="fas fa-key w-5 mr-3"></i> Mukadimah
+            </button>
+            <button onclick="loadSection('rukun1')" id="btn-rukun1" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center">
+                <i class="fas fa-praying-hands w-5 mr-3"></i> Rukun 1: Ibadah
+            </button>
+            <button onclick="loadSection('rukun2')" id="btn-rukun2" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center">
+                <i class="fas fa-users w-5 mr-3"></i> Rukun 2: Muamalat
+            </button>
+            <button onclick="loadSection('rukun3')" id="btn-rukun3" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center">
+                <i class="fas fa-heart-broken w-5 mr-3"></i> Rukun 3: Muhlikat
+            </button>
+            <button onclick="loadSection('rukun4')" id="btn-rukun4" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 hover:text-white transition flex items-center">
+                <i class="fas fa-heart w-5 mr-3"></i> Rukun 4: Munjiyat
+            </button>
+
+            <div class="px-6 pt-5 pb-2 text-xs font-bold text-gray-600 uppercase tracking-wider">Evaluasi</div>
+            
+            <!-- MENU QUIZ -->
+            <button onclick="loadSection('quiz')" id="btn-quiz" class="nav-link w-full text-left px-6 py-3 hover:bg-gray-800 text-yellow-500 hover:text-yellow-400 transition flex items-center font-semibold">
+                <i class="fas fa-clipboard-check w-5 mr-3"></i> Ujian Pemahaman
+            </button>
+        </nav>
+
+        <!-- KREDIT -->
+        <div class="p-6 bg-gray-950 border-t border-gray-800 text-xs">
+            <p class="text-gray-500 mb-1">Developed by</p>
+            <p class="font-bold text-white text-sm tracking-wide">Eka Rahmat Hidayat, M.Si</p>
+            <p class="text-emerald-500 font-mono mt-1"><i class="fas fa-phone-alt mr-1"></i> 0857-10000-292</p>
+            <a href="https://instagram.com/ngopi.hijrah" target="_blank" class="flex items-center mt-3 text-pink-500 hover:text-pink-400 transition font-bold">
+                <i class="fab fa-instagram text-lg mr-2"></i> @ngopi.hijrah
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-6 md:p-10 relative" id="main-container">
+        <!-- Content injected via JS -->
+    </main>
+
+    <script>
+        // --- DATABASE KONTEN ---
+        const contentDB = {
+            'dashboard': {
+                title: 'Selamat Datang di Kursus Kimiya\' as-Sa\'adah',
+                subtitle: 'Kimia Kebahagiaan Abadi',
+                content: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                            <div class="text-emerald-500 text-3xl mb-4"><i class="fas fa-book-open"></i></div>
+                            <h3 class="font-bold text-gray-800 mb-2">Struktur Kitab</h3>
+                            <p class="text-sm text-gray-600">Terdiri dari 4 Judul Mukadimah dan 4 Rukun Utama (Ibadah, Muamalat, Muhlikat, Munjiyat).</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                            <div class="text-blue-500 text-3xl mb-4"><i class="fas fa-language"></i></div>
+                            <h3 class="font-bold text-gray-800 mb-2">Teks Asli & Terjemah</h3>
+                            <p class="text-sm text-gray-600">Dilengkapi dengan matan Arab, terjemahan, dan penjelasan kontekstual.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+                            <div class="text-yellow-500 text-3xl mb-4"><i class="fas fa-tasks"></i></div>
+                            <h3 class="font-bold text-gray-800 mb-2">50 Soal Evaluasi</h3>
+                            <p class="text-sm text-gray-600">Ukur pemahaman Anda secara komprehensif di akhir sesi pembelajaran.</p>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-900 text-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 right-0 opacity-10 text-9xl transform translate-x-10 -translate-y-10"><i class="fas fa-flask"></i></div>
+                        <h2 class="text-2xl font-serif font-bold mb-4">Mulai Perjalanan Menuju Kebahagiaan</h2>
+                        <p class="mb-6 max-w-2xl text-indigo-100">"Ketahuilah bahwa kebahagiaan (Sa'adah) itu tidak akan tercapai kecuali dengan ilmu dan amal. Ilmu adalah mengetahui jalan, dan amal adalah menempuhnya." - Imam Al-Ghazali</p>
+                        <button onclick="loadSection('mukadimah')" class="bg-white text-indigo-900 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition shadow-lg inline-flex items-center">
+                            Mulai Belajar <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                `
+            },
+            'mukadimah': {
+                title: 'Mukadimah: Mengenal Diri & Tuhan',
+                desc: 'Empat Judul Pembuka: Mengenal Diri, Mengenal Allah, Mengenal Dunia, Mengenal Akhirat.',
+                conclusions: [
+                    "Kebahagiaan sejati hanya dicapai melalui transformasi hati (kimia ruhani).",
+                    "Mengenal diri sendiri adalah kunci mutlak untuk mengenal Allah (Ma'rifatullah).",
+                    "Hati adalah cermin; jika dibersihkan dari karat dosa, ia memantulkan cahaya Ilahi.",
+                    "Dunia adalah tempat persinggahan (mazra'ah), bukan tempat tinggal abadi.",
+                    "Tubuh adalah kerajaan: Hati rajanya, Akal perdana menterinya, Nafsu musuhnya.",
+                    "Kematian adalah kelahiran kedua; manusia tertidur dan bangun saat mati.",
+                    "Kebahagiaan indra dimiliki hewan, kebahagiaan hati (ilmu/ma'rifat) khusus manusia.",
+                    "Ruh berasal dari Alam Amr (Perintah), Jasad dari Alam Khalq (Ciptaan).",
+                    "Cinta dunia adalah penghalang utama (hijab) antara hamba dan Tuhan.",
+                    "Siapa tidak mengenal hatinya, ia lebih bodoh dari orang yang lupa jalan pulang."
+                ],
+                quotes: [
+                    { ar: "مَنْ عَرَفَ نَفْسَهُ فَقَدْ عَرَفَ رَبَّهُ", tr: "Barangsiapa mengenal dirinya, sungguh ia telah mengenal Tuhannya." },
+                    { ar: "القَلْبُ نَظَرُ الرَّبِّ، وَهُوَ مَحَلُّ الْمَعْرِفَةِ", tr: "Hati adalah tempat pandangan Tuhan, dan ia adalah tempat bersemayamnya ma'rifat." },
+                    { ar: "الدُّنْيَا مَزْرَعَةُ الآخِرَةِ", tr: "Dunia adalah ladang bagi akhirat." },
+                    { ar: "النَّاسُ نِيَامٌ فَإِذَا مَاتُوا انْتَبَهُوا", tr: "Manusia itu tertidur, dan ketika mereka mati, barulah mereka terjaga." },
+                    { ar: "طَهِّرْ قَلْبَكَ مِنَ الأَغْيَارِ تَمْتَلِئْ بِالأَنْوَارِ", tr: "Bersihkan hatimu dari selain Allah, niscaya ia akan penuh dengan cahaya." },
+                    { ar: "لَيْسَ فِي الدَّارَيْنِ مَقْصُوْدٌ سِوَى اللهِ", tr: "Tidak ada tujuan di dua negeri (dunia & akhirat) selain Allah." },
+                    { ar: "جَسَدُكَ صَدَفَةٌ وَرُوْحُكَ جَوْهَرَةٌ", tr: "Tubuhmu adalah cangkang, ruhmu adalah mutiaranya." },
+                    { ar: "حُبُّ الدُّنْيَا رَأْسُ كُلِّ خَطِيْئَةٍ", tr: "Cinta dunia adalah pangkal segala kesalahan." },
+                    { ar: "الآخِرَةُ خَيْرٌ وَأَبْقَى", tr: "Akhirat itu lebih baik dan lebih kekal." },
+                    { ar: "السَّعَادَةُ كُلُّهَا فِي مَعْرِفَةِ اللهِ", tr: "Kebahagiaan seutuhnya ada pada mengenal Allah." }
+                ],
+                enrichment: [
+                    "Self-Awareness: Konsep Al-Ghazali mendahului teori Kecerdasan Emosional modern.",
+                    "Neuroplastisitas: Tafakkur/Meditasi terbukti mengubah struktur otak (Prefrontal Cortex).",
+                    "Psikologi Positif: Kebahagiaan bukan hedonik (fisik), tapi eudaimonik (makna).",
+                    "Dualisme: Pembedaan Ruh dan Jasad mirip Descartes tapi teosentris.",
+                    "NDE (Near Death Experience): Studi modern mendukung fenomena 'kesadaran meningkat' saat mati.",
+                    "Cognitive Reframing: Mengubah persepsi dunia untuk mengatasi depresi/kecemasan.",
+                    "Alam Malakut: Dimensi metafisika yang kini dibahas dalam fisika kuantum (non-lokalitas).",
+                    "Mikrokosmos: Manusia sebagai jagad cilik yang memuat rahasia jagad besar.",
+                    "Terapi Hati: Metode penyucian jiwa mirip dengan psikoterapi kognitif-behavioral (CBT).",
+                    "Manajemen Waktu: Fokus pada 'saat ini' untuk persiapan masa depan (akhirat)."
+                ]
+            },
+            'rukun1': {
+                title: 'Rukun 1: Ibadah (Ubudiyah)',
+                desc: 'Menghidupkan Amal Lahir dengan Makna Batin.',
+                conclusions: [
+                    "Ibadah tanpa kehadiran hati (khusyu) bagaikan jasad tanpa nyawa.",
+                    "Thaharah (bersuci) memiliki 4 level: fisik, anggota tubuh, hati, dan sirr.",
+                    "Shalat adalah mi'raj (kenaikan) ruhani menuju Allah.",
+                    "Zakat membersihkan jiwa dari sifat kikir (bakhil), bukan sekadar pajak.",
+                    "Puasa Khawas: Menahan seluruh anggota tubuh dan lintasan hati dari dosa.",
+                    "Haji adalah simbol perjalanan akhirat; Wukuf adalah simulasi Padang Mahsyar.",
+                    "Membaca Al-Qur'an wajib dengan Tadabbur (perenungan), bukan sekadar khatam.",
+                    "Dzikir harus menembus lisan menuju hati hingga menguasai kesadaran.",
+                    "Wirid (rutinitas) menjaga cahaya iman agar tidak padam oleh kesibukan.",
+                    "Syarat amal diterima: Ikhlas (Niat) dan Ittiba' (Sunnah)."
+                ],
+                quotes: [
+                    { ar: "الصَّلَاةُ عِمَادُ الدِّينِ", tr: "Shalat adalah tiang agama." },
+                    { ar: "لَيْسَ لِلْمَرْءِ مِنْ صَلَاتِهِ إِلاَّ مَا عَقَلَ مِنْهَا", tr: "Seseorang tidak dapat apa-apa dari shalatnya kecuali yang ia sadari." },
+                    { ar: "الصَّوْمُ نِصْفُ الصَّبْرِ", tr: "Puasa adalah setengah kesabaran." },
+                    { ar: "إِنَّمَا الصَّدَقَاتُ أَوْسَاخُ النَّاسِ فَطَهِّرُوْا أَمْوَالَكُمْ", tr: "Sedekah membersihkan kotoran manusia, sucikanlah hartamu." },
+                    { ar: "أَفْضَلُ الذِّكْرِ لاَ إِلَهَ إِلاَّ اللهُ", tr: "Dzikir paling utama adalah Laa ilaaha illallah." },
+                    { ar: "تِلاوَةُ القُرْآنِ حَقُّ التِّلاوَةِ أَنْ يَشْتَرِكَ فِيْهِ اللِّسَانُ وَالعَقْلُ وَالقَلْبُ", tr: "Tilawah sejati melibatkan lisan, akal, dan hati." },
+                    { ar: "لاَ يَقْبَلُ اللهُ عَمَلاً فِيْهِ مِثْقَالُ ذَرَّةٍ مِنْ رِيَاءٍ", tr: "Allah tolak amal yang ada riya walau seberat dzarah." },
+                    { ar: "الحَجُّ عَرَفَةُ", tr: "Haji adalah Arafah." },
+                    { ar: "دَوَامُ الذِّكْرِ يُوْرِثُ الْمَحَبَّةَ", tr: "Dzikir terus-menerus mewariskan cinta." },
+                    { ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", tr: "Amal tergantung niat." }
+                ],
+                enrichment: [
+                    "Kesehatan Mental: Shalat khusyu menurunkan kortisol (hormon stres).",
+                    "Intermittent Fasting: Manfaat puasa (Autophagy) diakui Nobel Medis 2016.",
+                    "Helper's High: Otak melepas endorfin saat bersedekah/zakat.",
+                    "Flow State: Khusyu mirip kondisi 'Flow' dalam psikologi.",
+                    "Sound Therapy: Frekuensi tilawah Al-Qur'an menenangkan saraf parasimpatis.",
+                    "Simbolisme Haji: Analisis sosiologis (persamaan manusia) dalam ihram.",
+                    "Disiplin: Wirid membangun habit formation yang kuat.",
+                    "Holistic Hygiene: Thaharah mencakup kebersihan mental dan spiritual.",
+                    "Mindfulness: Dzikir adalah bentuk meditasi transendental.",
+                    "Distributive Justice: Zakat sebagai solusi kesenjangan ekonomi."
+                ]
+            },
+            'rukun2': {
+                title: 'Rukun 2: Muamalat (Adat)',
+                desc: 'Etika Sosial dan Kehidupan Sehari-hari.',
+                conclusions: [
+                    "Makan untuk Taqwa (kekuatan ibadah), berhenti sebelum kenyang.",
+                    "Nikah untuk menjaga agama dan keturunan, bukan pelampiasan nafsu.",
+                    "Mencari Halal adalah kewajiban (Fardhu) setelah Shalat.",
+                    "Berkah rezeki: Mudah didapat, digunakan untuk taat.",
+                    "Sahabat: Pilih yang berakal dan saleh, hindari yang fasik.",
+                    "Uzlah (sendiri) aman dari fitnah; Khulthah (bergaul) untuk menebar manfaat.",
+                    "Musik (Sama'): Netral, ia menguatkan apa yang ada di hati.",
+                    "Amar Ma'ruf Nahi Munkar: Poros agama, lakukan dengan ilmu.",
+                    "Pemimpin Adil: Bayangan Allah, lebih mulia dari ibadah 60 tahun.",
+                    "Adat jadi Ibadah: Semua aktivitas duniawi bernilai akhirat jika Niat benar."
+                ],
+                quotes: [
+                    { ar: "آدَابُ الأَكْلِ أَنْ لاَ يَأْكُلَ إِلاَّ عَلَى جُوْعٍ", tr: "Adab makan: Jangan makan kecuali lapar." },
+                    { ar: "طَلَبُ الْحَلاَلِ فَرِيْضَةٌ عَلَى كُلِّ مُسْلِمٍ", tr: "Mencari halal wajib bagi tiap muslim." },
+                    { ar: "المَرْءُ عَلَى دِيْنِ خَلِيْلِهِ", tr: "Seseorang tergantung agama temannya." },
+                    { ar: "النِّكَاحُ سُنَّتِي", tr: "Nikah adalah sunnahku." },
+                    { ar: "السَّمَاعُ يُحَرِّكُ مَا فِي القَلْبِ", tr: "Musik menggerakkan isi hati." },
+                    { ar: "لَتَأْمُرُنَّ بِالمَعْرُوفِ", tr: "Hendaklah kalian menyuruh kebaikan." },
+                    { ar: "كُلُّكُمْ رَاعٍ", tr: "Setiap kalian adalah pemimpin." },
+                    { ar: "خَيْرُ النَّاسِ أَنْفَعُهُمْ لِلنَّاسِ", tr: "Sebaik-baik manusia yang paling bermanfaat." },
+                    { ar: "المُسْلِمُ مَنْ سَلِمَ المُسْلِمُوْنَ مِنْ لِسَانِهِ وَيَدِهِ", tr: "Muslim sejati: Orang lain selamat dari gangguannya." },
+                    { ar: "التَّاجِرُ الصَّدُوْقُ مَعَ النَّبِيِّيْنَ", tr: "Pedagang jujur bersama para Nabi." }
+                ],
+                enrichment: [
+                    "Dietetik: Caloric Restriction (berhenti sebelum kenyang) memperpanjang umur sel.",
+                    "Business Ethics: Larangan penimbunan (Monopoli) dan Riba.",
+                    "Parenting: Pendidikan anak dimulai dari memilih pasangan.",
+                    "Peer Influence: Lingkungan pergaulan menentukan perilaku (Social Psychology).",
+                    "Introvert/Extrovert: Uzlah vs Khulthah sesuai tipe kepribadian.",
+                    "Leadership: Konsep Servant Leadership (Pemimpin pelayan umat).",
+                    "Social Activism: Nahi Munkar sebagai kontrol sosial.",
+                    "Music Psychology: Musik sebagai amplifier emosi.",
+                    "Work-Life Balance: Menyeimbangkan Kasab (kerja) dan Ibadah.",
+                    "Women's Rights: Al-Ghazali menekankan hak istri dan perlakuan lembut."
+                ]
+            },
+            'rukun3': {
+                title: 'Rukun 3: Muhlikat (Penyakit Hati)',
+                desc: 'Hal-hal yang Membinasakan dan Perlu Dihindari.',
+                conclusions: [
+                    "Penyakit hati lebih bahaya dari sakit fisik karena berdampak abadi di akhirat.",
+                    "Syahwat Perut: Sumber segala syahwat lain (kemaluan, harta).",
+                    "Bahaya Lisan: Ghibah, Dusta, Namimah menjerumuskan ke neraka.",
+                    "Marah (Ghadab): Api setan, padamkan dengan wudhu dan diam.",
+                    "Hasad (Dengki): Memakan amal kebaikan sendiri, musuh takdir Allah.",
+                    "Cinta Dunia: Akar segala kesalahan (Hubbud Dunya).",
+                    "Riya': Syirik kecil, beramal demi pujian manusia.",
+                    "Ujub: Mengagumi diri sendiri, lupa Pemberi Nikmat.",
+                    "Takabur: Menolak kebenaran dan meremehkan orang.",
+                    "Ghurur: Tertipu angan-angan, merasa aman dari azab."
+                ],
+                quotes: [
+                    { ar: "الْغَضَبُ جَمْرَةٌ فِي قَلْبِ ابْنِ آدَمَ", tr: "Marah adalah bara api di hati manusia." },
+                    { ar: "إِيَّاكُمْ وَالْحَسَدَ", tr: "Jauhilah dengki." },
+                    { ar: "الرِّيَاءُ الشِّرْكُ الأَصْغَرُ", tr: "Riya' adalah syirik kecil." },
+                    { ar: "آفَةُ الْعِلْمِ الْخُيَلاَءُ", tr: "Bencana ilmu adalah kesombongan." },
+                    { ar: "البَطْنُ مَنْبَعُ الشَّهَوَاتِ", tr: "Perut sumber syahwat." },
+                    { ar: "وَهَلْ يَكُبُّ النَّاسَ فِي النَّارِ إِلاَّ حَصَائِدُ أَلْسِنَتِهِمْ", tr: "Lisanlah yang menjerumuskan ke neraka." },
+                    { ar: "الكِبْرُ بَطَرُ الحَقِّ", tr: "Sombong adalah menolak kebenaran." },
+                    { ar: "ثَلاَثٌ مُهْلِكَاتٌ: شُحٌّ مُطَاعٌ، وَهَوًى مُتَّبَعٌ، وَإِعْجَابُ الْمَرْءِ بِنَفْسِهِ", tr: "Tiga membinasakan: Kikir, Nafsu, Ujub." },
+                    { ar: "مَنْ تَوَاضَعَ لِلَّهِ رَفَعَهُ اللهُ", tr: "Siapa tawadhu, Allah angkat derajatnya." },
+                    { ar: "الغِيْبَةُ أَشَدُّ مِنَ الزِّنَا", tr: "Ghibah lebih berat dari zina (dalam aspek hak adami)." }
+                ],
+                enrichment: [
+                    "Anger Management: Teknik 'Time-out' (Jeda/Wudhu) efektif meredakan amarah.",
+                    "Narcissism: Ujub dan Takabur ciri Narcissistic Personality Disorder.",
+                    "Minimalism: Melawan cinta dunia dan penumpukan barang.",
+                    "Digital Detox: Puasa mata/perut mengurangi kecanduan dopamin.",
+                    "Assertiveness: Bicara baik atau diam (Menjaga lisan).",
+                    "Social Validation: Riya' muncul dari Insecurity butuh pengakuan.",
+                    "Psychosomatic: Dendam/Hasad memicu penyakit jantung/imun.",
+                    "Bias Kognitif: Ghurur (Optimisme bias) yang tidak realistis.",
+                    "Self-Sabotage: Hasad merusak diri sendiri sebelum orang lain.",
+                    "Flexing: Budaya pamer modern adalah bentuk Riya' & Takabur."
+                ]
+            },
+            'rukun4': {
+                title: 'Rukun 4: Munjiyat (Penyelamat)',
+                desc: 'Membangun Karakter Mulia Menuju Ilahi.',
+                conclusions: [
+                    "Taubat: Kembali sadar, menyesal, dan berhenti total (Syarat mutlak).",
+                    "Sabar: Keteguhan hati menahan nafsu dan menghadapi takdir.",
+                    "Syukur: Menggunakan nikmat untuk ketaatan.",
+                    "Khauf & Raja': Sayap keseimbangan (Takut & Harap).",
+                    "Zuhud: Hati tidak terikat dunia, meski tangan memilikinya.",
+                    "Ikhlas: Memurnikan tujuan hanya untuk Allah, bebas dari riya.",
+                    "Muhasabah: Evaluasi harian (audit diri) pagi dan petang.",
+                    "Tawakkul: Menyandarkan hati pada Allah setelah usaha maksimal.",
+                    "Mahabbah (Cinta): Puncak spiritual, ridha dan rindu adalah buahnya.",
+                    "Zikrul Maut: Mengingat mati memutus lezat dunia dan memacu amal."
+                ],
+                quotes: [
+                    { ar: "التَّائِبُ مِنَ الذَّنْبِ كَمَنْ لاَ ذَنْبَ لَهُ", tr: "Orang bertaubat seperti tak punya dosa." },
+                    { ar: "الصَّبْرُ رَأْسُ الإِيْمَانِ", tr: "Sabar adalah kepala iman." },
+                    { ar: "لَئِنْ شَكَرْتُمْ لأَزِيْدَنَّكُمْ", tr: "Jika bersyukur, Aku tambah nikmat." },
+                    { ar: "رَأْسُ الْحِكْمَةِ مَخَافَةُ اللهِ", tr: "Pangkal hikmah takut Allah." },
+                    { ar: "الزُّهْدُ فِي الدُّنْيَا يُرِيْحُ القَلْبَ", tr: "Zuhud mengistirahatkan hati." },
+                    { ar: "حَاسِبُوْا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوْا", tr: "Audit dirimu sebelum diaudit Tuhan." },
+                    { ar: "لَوْ تَوَكَّلْتُمْ عَلَى اللهِ حَقَّ تَوَكُّلِهِ لَرَزَقَكُمْ", tr: "Tawakkal benar mendatangkan rezeki tak diduga." },
+                    { ar: "مَنْ أَحَبَّ شَيْئًا أَكْثَرَ مِنْ ذِكْرِهِ", tr: "Pecinta banyak menyebut yang dicinta." },
+                    { ar: "أَكْثِرُوْا مِنْ ذِكْرِ هَاذِمِ اللَّذَّاتِ", tr: "Perbanyak ingat pemutus lezat (mati)." },
+                    { ar: "الإِخْلاَصُ سِرٌّ مِنْ أَسْرَارِي", tr: "Ikhlas adalah rahasia-Ku." }
+                ],
+                enrichment: [
+                    "Growth Mindset: Taubat adalah mentalitas berkembang.",
+                    "Resilience: Sabar adalah ketangguhan mental.",
+                    "Gratitude Journal: Syukur meningkatkan well-being.",
+                    "Risk Management: Khauf/Raja (Risk & Hope).",
+                    "Stoicism: Zuhud mirip Stoikisme (Indifference to externals).",
+                    "Authenticity: Ikhlas adalah keaslian diri.",
+                    "Self-Monitoring: Muhasabah meningkatkan performa diri.",
+                    "Surrender: Tawakkul melepaskan kontrol di luar kuasa.",
+                    "Transcendent Love: Mahabbah adalah cinta tanpa syarat.",
+                    "Memento Mori: Ingat mati memberi urgensi hidup."
+                ]
+            }
+        };
+
+        // --- 50 SOAL QUIZ LENGKAP ---
+        const questions = [
+            // Mukadimah (1-10)
+            { q: "Langkah pertama mengenal Allah menurut Al-Ghazali?", a: "Mengenal Diri", why: "Man 'arafa nafsahu arafa Rabbahu.", opts: ["Mengenal Alam", "Mengenal Diri", "Membaca Buku", "Bertapa"] },
+            { q: "Hati diibaratkan sebagai apa dalam kerajaan tubuh?", a: "Raja", why: "Ia mengontrol seluruh anggota tubuh.", opts: ["Raja", "Prajurit", "Pembantu", "Musuh"] },
+            { q: "Dunia disebut sebagai 'Mazra'atul Akhirah', artinya?", a: "Ladang Akhirat", why: "Tempat menanam amal.", opts: ["Surga", "Ladang Akhirat", "Penjara", "Pasar"] },
+            { q: "Apa yang terjadi saat manusia mati menurut Al-Ghazali?", a: "Terbangun/Terjaga", why: "Hidup dunia seperti mimpi.", opts: ["Hilang", "Terbangun/Terjaga", "Tidur", "Musnah"] },
+            { q: "Kebahagiaan khas manusia (bukan hewan) adalah?", a: "Ma'rifatullah", why: "Hewan bahagia dengan makan/seks.", opts: ["Makan", "Ma'rifatullah", "Tidur", "Main"] },
+            { q: "Ruh manusia berasal dari alam?", a: "Alam Amr (Perintah)", why: "Qulir-ruhu min amri rabbi.", opts: ["Alam Khalq", "Alam Amr (Perintah)", "Alam Tanah", "Alam Jin"] },
+            { q: "Apa penghalang (hijab) terbesar hati?", a: "Karat Dosa/Nafsu", why: "Menutupi cermin hati.", opts: ["Baju", "Karat Dosa/Nafsu", "Teman", "Ilmu"] },
+            { q: "Akal dalam kerajaan tubuh berperan sebagai?", a: "Perdana Menteri", why: "Penasihat sang Raja (Hati).", opts: ["Raja", "Perdana Menteri", "Polisi", "Pencuri"] },
+            { q: "Siapa musuh dalam selimut di diri manusia?", a: "Hawa Nafsu", why: "Selalu mengajak kejahatan.", opts: ["Syaitan", "Hawa Nafsu", "Orang lain", "Dunia"] },
+            { q: "Tujuan penciptaan manusia adalah?", a: "Mengabdi & Mengenal Allah", why: "Wama khalaqtul jinna wal insa illa liyabudun.", opts: ["Kaya", "Mengabdi & Mengenal Allah", "Berkuasa", "Bersenang"] },
+
+            // Rukun 1: Ibadah (11-20)
+            { q: "Ibadah tanpa khusyu bagaikan?", a: "Jasad tanpa nyawa", why: "Hanya gerakan fisik kosong.", opts: ["Pohon", "Jasad tanpa nyawa", "Rumah", "Mobil"] },
+            { q: "Tingkatan Thaharah tertinggi adalah?", a: "Bersihkan Sirr dari selain Allah", why: "Fokus total tauhid.", opts: ["Mandi", "Wudhu", "Bersihkan Hati", "Bersihkan Sirr dari selain Allah"] },
+            { q: "Fungsi batin Zakat adalah?", a: "Kikis sifat kikir", why: "Membersihkan hati dari cinta harta.", opts: ["Pajak", "Kikis sifat kikir", "Bantu orang", "Investasi"] },
+            { q: "Puasa Khawasul Khawas menahan apa?", a: "Hati dari selain Allah", why: "Tingkatan para Nabi/Siddiqin.", opts: ["Lapar", "Syahwat", "Hati dari selain Allah", "Mata"] },
+            { q: "Haji adalah simulasi dari?", a: "Perjalanan ke Akhirat", why: "Ihram=Kafan, Arafah=Mahsyar.", opts: ["Wisata", "Perjalanan ke Akhirat", "Perdagangan", "Reuni"] },
+            { q: "Membaca Quran wajib disertai?", a: "Tadabbur", why: "Perenungan makna.", opts: ["Lagu", "Tadabbur", "Cepat", "Hafal"] },
+            { q: "Dzikir lisan harus menembus ke?", a: "Hati", why: "Agar meresap dan mengubah karakter.", opts: ["Telinga", "Hati", "Otak", "Langit"] },
+            { q: "Apa itu Wirid?", a: "Amal rutin waktu tertentu", why: "Menjaga konsistensi iman.", opts: ["Doa", "Amal rutin waktu tertentu", "Puasa", "Sedekah"] },
+            { q: "Syarat mutlak amal diterima?", a: "Ikhlas & Ittiba'", why: "Murni dan sesuai tuntunan.", opts: ["Banyak", "Ikhlas & Ittiba'", "Mahal", "Lama"] },
+            { q: "Shalat adalah ... bagi mukmin?", a: "Mi'raj", why: "Naiknya ruh menghadap Allah.", opts: ["Olah raga", "Mi'raj", "Beban", "Adat"] },
+
+            // Rukun 2: Muamalat (21-30)
+            { q: "Makan dianjurkan berhenti saat?", a: "Sebelum kenyang", why: "Agar tidak malas ibadah.", opts: ["Kenyang", "Sebelum kenyang", "Muntah", "Habis"] },
+            { q: "Tujuan Nikah dalam Islam?", a: "Jaga agama & keturunan", why: "Bukan sekadar nafsu.", opts: ["Kaya", "Jaga agama & keturunan", "Pesta", "Status"] },
+            { q: "Hukum mencari nafkah halal?", a: "Wajib (Fardhu)", why: "Setelah kewajiban shalat.", opts: ["Sunnah", "Wajib (Fardhu)", "Mubah", "Makruh"] },
+            { q: "Ciri rezeki berkah?", a: "Bawa ketaatan", why: "Mudah didapat, manfaat akhirat.", opts: ["Banyak", "Bawa ketaatan", "Uang", "Emas"] },
+            { q: "Teman yang harus dihindari?", a: "Fasik & Ahli Dunia", why: "Menularkan penyakit hati.", opts: ["Miskin", "Fasik & Ahli Dunia", "Beda suku", "Jauh"] },
+            { q: "Uzlah (menyendiri) berguna untuk?", a: "Hindari fitnah/dosa", why: "Fokus ibadah.", opts: ["Tidur", "Hindari fitnah/dosa", "Malas", "Sedih"] },
+            { q: "Musik/Sama' hukumnya?", a: "Netral/Mubah", why: "Tergantung kondisi hati pendengar.", opts: ["Haram mutlak", "Netral/Mubah", "Wajib", "Sunnah"] },
+            { q: "Amar Ma'ruf Nahi Munkar adalah?", a: "Poros Agama", why: "Tugas utama umat.", opts: ["Pelengkap", "Poros Agama", "Hobi", "Pilihan"] },
+            { q: "Pemimpin adil bagaikan?", a: "Bayangan Allah", why: "Mendapat naungan di hari kiamat.", opts: ["Raja", "Bayangan Allah", "Presiden", "Polisi"] },
+            { q: "Adat jadi ibadah jika?", a: "Niat benar", why: "Innamal a'malu binniyat.", opts: ["Mahal", "Niat benar", "Lama", "Susah"] },
+
+            // Rukun 3: Muhlikat (31-40)
+            { q: "Akar segala kesalahan?", a: "Cinta Dunia", why: "Hubbud dunya ra'su kulli khathi'ah.", opts: ["Bodoh", "Cinta Dunia", "Miskin", "Sakit"] },
+            { q: "Sumber syahwat fisik?", a: "Perut", why: "Kenyang memicu syahwat lain.", opts: ["Mata", "Perut", "Tangan", "Kaki"] },
+            { q: "Ghibah ibarat memakan?", a: "Bangkai saudara", why: "Al-Hujurat: 12.", opts: ["Daging babi", "Bangkai saudara", "Racun", "Buah"] },
+            { q: "Obat marah?", a: "Ilmu & Wudhu", why: "Api padam dengan air.", opts: ["Teriak", "Ilmu & Wudhu", "Makan", "Tidur"] },
+            { q: "Hasad memakan amal seperti?", a: "Api makan kayu", why: "Menghanguskan pahala.", opts: ["Air", "Api makan kayu", "Rayap", "Singa"] },
+            { q: "Riya' adalah?", a: "Syirik Kecil", why: "Mengharap pujian manusia.", opts: ["Syirik Besar", "Syirik Kecil", "Kufur", "Fasiq"] },
+            { q: "Ujub artinya?", a: "Kagum diri sendiri", why: "Lupa nikmat Allah.", opts: ["Sombong", "Kagum diri sendiri", "Pamer", "Iri"] },
+            { q: "Takabur adalah?", a: "Tolak kebenaran", why: "Dan meremehkan orang.", opts: ["Kaya", "Tolak kebenaran", "Ganteng", "Pintar"] },
+            { q: "Ghurur artinya?", a: "Tertipu", why: "Merasa aman padahal bahaya.", opts: ["Sombong", "Tertipu", "Marah", "Takut"] },
+            { q: "Bakhil (Kikir) tanda?", a: "Cinta Dunia", why: "Takut miskin, buruk sangka pd Allah.", opts: ["Hemat", "Cinta Dunia", "Pintar", "Kaya"] },
+
+            // Rukun 4: Munjiyat (41-50)
+            { q: "Langkah awal selamat?", a: "Taubat", why: "Pondasi bangunan agama.", opts: ["Sabar", "Taubat", "Zuhud", "Ikhlas"] },
+            { q: "Sabar adalah separuh?", a: "Iman", why: "Iman = Sabar + Syukur.", opts: ["Islam", "Iman", "Ihsan", "Ilmu"] },
+            { q: "Syukur artinya?", a: "Gunakan nikmat utk taat", why: "Bukan sekadar Alhamdulillah.", opts: ["Pesta", "Gunakan nikmat utk taat", "Senang", "Diam"] },
+            { q: "Dua sayap mukmin?", a: "Khauf & Raja'", why: "Takut & Harap seimbang.", opts: ["Ilmu & Amal", "Khauf & Raja'", "Sabar & Syukur", "Iman & Islam"] },
+            { q: "Zuhud letaknya di?", a: "Hati", why: "Tidak terikat dunia.", opts: ["Baju", "Hati", "Rumah", "Hutan"] },
+            { q: "Ikhlas lawan dari?", a: "Riya'", why: "Murni vs Campuran.", opts: ["Ujub", "Riya'", "Sombong", "Dusta"] },
+            { q: "Muhasabah dilakukan?", a: "Setiap hari", why: "Evaluasi untung rugi amal.", opts: ["Tahun baru", "Setiap hari", "Saat tua", "Sakit"] },
+            { q: "Tawakkal setelah?", a: "Ikhtiar", why: "Ikat unta lalu tawakkal.", opts: ["Doa", "Ikhtiar", "Tidur", "Niat"] },
+            { q: "Puncak maqam?", a: "Mahabbah", why: "Cinta Allah tujuan akhir.", opts: ["Ma'rifat", "Mahabbah", "Ridha", "Yakin"] },
+            { q: "Ingat mati berfungsi?", a: "Putus lezat dunia", why: "Agar tidak lalai.", opts: ["Takut", "Putus lezat dunia", "Sedih", "Sakit"] }
+        ];
+
+        // --- RENDER LOGIC ---
+        function loadSection(id) {
+            // Update Active State
+            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById('btn-' + id);
+            if(activeBtn) activeBtn.classList.add('active');
+
+            const container = document.getElementById('main-container');
+
+            if (id === 'quiz') {
+                renderQuizIntro();
+                return;
+            }
+
+            const data = contentDB[id];
+            if (!data) return;
+
+            // Generate HTML Lists
+            const conclusionsHTML = data.conclusions ? data.conclusions.map((t, i) => 
+                `<li class="flex items-start mb-3"><span class="bg-emerald-100 text-emerald-700 font-bold rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 text-xs flex-shrink-0">${i+1}</span><span class="text-gray-700">${t}</span></li>`
+            ).join('') : '';
+
+            const quotesHTML = data.quotes ? data.quotes.map(q => 
+                `<div class="bg-white border-l-4 border-emerald-500 p-4 mb-4 shadow-sm"><p class="arabic text-xl text-gray-800 mb-2 text-right font-serif">${q.ar}</p><p class="text-sm text-gray-600 italic">"${q.tr}"</p></div>`
+            ).join('') : '';
+
+            const enrichmentHTML = data.enrichment ? data.enrichment.map(e => 
+                `<li class="flex items-start mb-2"><i class="fas fa-lightbulb text-yellow-500 mt-1 mr-3"></i><span class="text-gray-700 text-sm">${e}</span></li>`
+            ).join('') : '';
+
+            // Render Layout
+            if (id === 'dashboard') {
+                container.innerHTML = `<div class="fade-in max-w-5xl mx-auto"><h2 class="text-3xl font-bold text-gray-900 font-serif mb-2">${data.title}</h2><p class="text-emerald-600 mb-8">${data.subtitle}</p>${data.content}</div>`;
+            } else {
+                container.innerHTML = `
+                    <div class="fade-in max-w-6xl mx-auto">
+                        <header class="mb-8 border-b pb-4">
+                            <h2 class="text-3xl font-bold text-gray-900 font-serif">${data.title}</h2>
+                            <p class="text-gray-500 mt-2">${data.desc}</p>
+                        </header>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="space-y-8">
+                                <section class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                                    <h3 class="font-bold text-gray-800 mb-4 border-b pb-2"><i class="fas fa-list-ol text-emerald-500 mr-2"></i> 10 Kesimpulan</h3>
+                                    <ul>${conclusionsHTML}</ul>
+                                </section>
+                                <section class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                                    <h3 class="font-bold text-blue-900 mb-4 border-b border-blue-200 pb-2"><i class="fas fa-atom text-blue-500 mr-2"></i> Pengayaan Modern</h3>
+                                    <ul>${enrichmentHTML}</ul>
+                                </section>
+                            </div>
+                            <div class="bg-gray-100 p-6 rounded-xl border border-gray-200 h-full">
+                                <h3 class="font-bold text-gray-800 mb-4 border-b pb-2"><i class="fas fa-quran text-emerald-500 mr-2"></i> Kutipan Matan</h3>
+                                <div>${quotesHTML}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // --- QUIZ FUNCTIONS ---
+        let qIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuizIntro() {
+            const container = document.getElementById('main-container');
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200 mt-10">
+                    <div class="bg-gray-900 p-8 text-center text-white">
+                        <div class="text-6xl text-emerald-400 mb-4"><i class="fas fa-user-graduate"></i></div>
+                        <h2 class="text-3xl font-bold font-serif mb-2">Ujian Pemahaman</h2>
+                        <p class="text-gray-400">Total 50 Soal • Passing Grade 80%</p>
+                    </div>
+                    <div class="p-8 text-center">
+                        <p class="text-gray-600 mb-8 text-lg">Siapkan diri Anda untuk menguji pemahaman dari Mukadimah hingga Rukun 4.</p>
+                        <button onclick="startQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-10 rounded-full shadow-lg transition transform hover:scale-105">
+                            Mulai Mengerjakan
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startQuiz() {
+            qIndex = 0;
+            score = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (qIndex >= questions.length) {
+                showResult();
+                return;
+            }
+            const q = questions[qIndex];
+            const container = document.getElementById('main-container');
+            answered = false;
+
+            const optsHTML = q.opts.map((opt, i) => `
+                <button onclick="checkAnswer(this, '${opt}')" class="opt-btn w-full text-left p-4 rounded-lg border border-gray-300 hover:bg-gray-50 mb-3 transition flex items-center group bg-white">
+                    <div class="w-8 h-8 rounded-full border-2 border-gray-300 flex items-center justify-center mr-4 text-gray-500 font-bold group-hover:border-emerald-500 group-hover:text-emerald-500">${String.fromCharCode(65+i)}</div>
+                    <span class="text-gray-700 font-medium">${opt}</span>
+                </button>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="fade-in max-w-3xl mx-auto">
+                    <div class="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+                        <div class="bg-gray-50 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <span class="text-sm font-bold text-gray-500 uppercase tracking-wider">Soal ${qIndex + 1} / ${questions.length}</span>
+                            <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">Skor: ${score}</span>
+                        </div>
+                        <div class="p-8">
+                            <h3 class="text-xl font-bold text-gray-800 mb-6 leading-relaxed">${q.q}</h3>
+                            <div id="opts-container">${optsHTML}</div>
+                            
+                            <div id="feedback-box" class="hidden mt-6 p-4 rounded-lg border-l-4"></div>
+                            
+                            <div class="mt-6 text-right hidden" id="next-btn">
+                                <button onclick="nextQ()" class="bg-gray-900 text-white px-6 py-2 rounded-lg hover:bg-black font-bold transition">Lanjut <i class="fas fa-arrow-right ml-2"></i></button>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 h-2 w-full">
+                            <div class="bg-emerald-500 h-2 transition-all duration-300" style="width: ${((qIndex)/questions.length)*100}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkAnswer(btn, val) {
+            if (answered) return;
+            answered = true;
+            const q = questions[qIndex];
+            const isCorrect = val === q.a;
+            const feedback = document.getElementById('feedback-box');
+            
+            // Disable buttons
+            document.querySelectorAll('.opt-btn').forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-60', 'cursor-not-allowed');
+                // Highlight correct
+                if (b.innerText.includes(q.a)) {
+                    b.classList.remove('opacity-60');
+                    b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-800');
+                    b.querySelector('div').innerHTML = '<i class="fas fa-check"></i>';
+                    b.querySelector('div').className = 'w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center mr-4';
+                }
+            });
+
+            if (isCorrect) {
+                score++;
+                feedback.className = "mt-6 p-4 rounded-lg border-l-4 border-emerald-500 bg-emerald-50 text-emerald-900 block fade-in";
+                feedback.innerHTML = `<strong><i class="fas fa-check-circle"></i> Benar!</strong> ${q.why}`;
+            } else {
+                btn.classList.remove('opacity-60');
+                btn.classList.add('bg-red-50', 'border-red-500', 'text-red-900');
+                btn.querySelector('div').innerHTML = '<i class="fas fa-times"></i>';
+                btn.querySelector('div').className = 'w-8 h-8 rounded-full bg-red-500 text-white flex items-center justify-center mr-4';
+                
+                feedback.className = "mt-6 p-4 rounded-lg border-l-4 border-red-500 bg-red-50 text-red-900 block fade-in";
+                feedback.innerHTML = `<strong><i class="fas fa-times-circle"></i> Salah.</strong> Jawaban yang tepat: <b>${q.a}</b>.<br>${q.why}`;
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function nextQ() {
+            qIndex++;
+            renderQuestion();
+        }
+
+        function showResult() {
+            const pct = Math.round((score / questions.length) * 100);
+            const passed = pct >= 80;
+            const container = document.getElementById('main-container');
+            
+            let msg = passed ? 
+                `Masya Allah, Mumtaz! Anda menjawab ${score} dari ${questions.length} soal dengan benar.` : 
+                `Anda menjawab ${score} dari ${questions.length} soal. Silakan pelajari kembali materi yang belum dikuasai.`;
+            
+            let color = passed ? "text-emerald-500" : "text-red-500";
+            let icon = passed ? "fa-medal" : "fa-book-open";
+
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden border border-gray-200 mt-10 text-center p-10">
+                    <div class="text-6xl ${color} mb-6"><i class="fas ${icon}"></i></div>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-2">${pct}%</h2>
+                    <p class="text-xl font-serif font-bold text-gray-600 mb-6">${passed ? "LULUS" : "BELUM LULUS"}</p>
+                    <p class="text-gray-600 mb-8 px-8">${msg}</p>
+                    <button onclick="startQuiz()" class="bg-gray-900 text-white px-8 py-3 rounded-lg font-bold hover:bg-black transition">
+                        <i class="fas fa-redo mr-2"></i> Ulangi Ujian
+                    </button>
+                </div>
+            `;
+        }
+
+        // Init Dashboard
+        loadSection('dashboard');
+    </script>
+</body>
+</html>
